@@ -1,7 +1,7 @@
 model,metrik_utama (silhouette validasi),silhouette data penuh,stabilitas (konsistensi ARI),salah mingguan,kompleksitas (parameter),waktu fit (ms),keputusan,alasan
-Baseline K-Means (M1),0.432 ± 0.014,0.435,1.0,4.9%,9,102.99,dipertahankan sebagai pembanding,k dari intuisi EDA; Bus Sekolah salah tempat
-K-Means k=4 + B1 (model M5),0.534 ± 0.006,0.538,1.0,5.1%,12,52.23,MODEL FINAL,partisi sama dengan kandidat tuned; paling sederhana; predict bawaan untuk data baru
-K-Means (tuned),0.535 ± 0.005,0.54,1.0,5.3%,12,28.1,tidak dipilih,"selisih skor +0,001 < std 0,005; menambah langkah deteksi libur dan hyperparameter tau"
-Agglomerative (tuned),0.535 ± 0.005,0.54,1.0,5.3%,0,0.79,tidak dipilih,partisi sama; tidak punya predict untuk periode baru
-GMM (tuned),0.535 ± 0.005,0.54,1.0,5.3%,39,25.38,tidak dipilih,partisi sama; 39 parameter untuk 8 titik; paling lambat
-HDBSCAN (tuned),0.535 ± 0.005,0.54,1.0,5.3%,0,4.2,pembanding interpretasi,partisi sama dengan noise Bus Sekolah dan Kapal; hanya 40 dari 180 konfigurasi valid
+Baseline K-Means (M1),0.432 ± 0.014,0.435,1.0,4.9%,9,23.75,dipertahankan sebagai pembanding,k dari intuisi EDA; Bus Sekolah salah tempat
+K-Means k=4 + B1 (model M5),0.534 ± 0.006,0.538,1.0,5.1%,12,34.98,MODEL FINAL,partisi sama dengan kandidat tuned; paling sederhana; predict bawaan untuk data baru
+K-Means (tuned),0.535 ± 0.005,0.54,1.0,5.3%,12,22.59,tidak dipilih,"selisih skor +0,001 < std 0,005; menambah langkah deteksi libur dan hyperparameter tau"
+Agglomerative (tuned),0.535 ± 0.005,0.54,1.0,5.3%,0,0.82,tidak dipilih,partisi sama; tidak punya predict untuk periode baru
+GMM (tuned),0.535 ± 0.005,0.54,1.0,5.3%,39,41.28,tidak dipilih,partisi sama; 39 parameter untuk 8 titik; paling lambat
+HDBSCAN (tuned),0.535 ± 0.005,0.54,1.0,5.3%,0,1.47,pembanding interpretasi,partisi sama dengan noise Bus Sekolah dan Kapal; hanya 40 dari 180 konfigurasi valid
