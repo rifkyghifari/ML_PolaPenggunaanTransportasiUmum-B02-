@@ -1,0 +1,126 @@
+{
+  "project_id": "B02",
+  "milestone": 2,
+  "random_seed": 42,
+  "data": {
+    "file": "..\\data\\raw\\jumlah-penumpang-angkutan-umum-yang-terlayani-per-hari-komponen-data.xls",
+    "baris": 7061,
+    "moda": 8,
+    "periode": [
+      "2024-01-01",
+      "2026-08-31"
+    ]
+  },
+  "preprocessing": {
+    "nol_menjadi_nan": "KRL dan KCI COMMUTER BANDARA bernilai 0 (16-17 Des 2024)",
+    "agregasi": "1 baris per moda",
+    "fitur": [
+      "log_rata_penumpang",
+      "rasio_weekend_weekday",
+      "cv_harian"
+    ],
+    "transformasi": "log1p + StandardScaler (rata_penumpang); StandardScaler (rasio_weekend_weekday, cv_harian)"
+  },
+  "model": {
+    "Baseline": {
+      "algoritma": "KMeans",
+      "n_clusters": 3,
+      "n_init": 10,
+      "random_state": 42
+    },
+    "Kandidat 1": {
+      "algoritma": "KMeans",
+      "n_clusters": 4,
+      "n_init": 10,
+      "random_state": 42
+    },
+    "Kandidat 2": {
+      "algoritma": "AgglomerativeClustering",
+      "n_clusters": 4,
+      "linkage": "ward"
+    },
+    "Kandidat 3": {
+      "algoritma": "GaussianMixture",
+      "n_components": 4,
+      "covariance_type": "diag",
+      "reg_covar": 0.001,
+      "n_init": 10,
+      "random_state": 42
+    },
+    "Kandidat 4": {
+      "algoritma": "AgglomerativeClustering",
+      "n_clusters": 4,
+      "linkage": "average"
+    },
+    "Kandidat 5 (M2)": {
+      "algoritma": "HDBSCAN",
+      "min_cluster_size": 2,
+      "min_samples": 2,
+      "cluster_selection_method": "eom",
+      "metric": "euclidean",
+      "copy": true
+    }
+  },
+  "tuning_hdbscan": {
+    "grid": {
+      "min_cluster_size": [
+        2,
+        3,
+        4
+      ],
+      "min_samples": [
+        1,
+        2,
+        3
+      ],
+      "cluster_selection_method": [
+        "eom",
+        "leaf"
+      ]
+    },
+    "aturan_pemilihan": [
+      "minimal 2 cluster terbentuk",
+      "noise paling sedikit",
+      "silhouette tertinggi",
+      "nilai default scikit-learn jika seri"
+    ]
+  },
+  "evaluasi": {
+    "metrik": [
+      "silhouette",
+      "davies_bouldin",
+      "calinski_harabasz",
+      "ARI",
+      "jumlah_noise",
+      "silhouette_tanpa_noise"
+    ],
+    "perlakuan_noise": "setiap titik noise dihitung sebagai cluster beranggota satu",
+    "validasi": {
+      "metode": "KFold pada tanggal unik",
+      "n_splits": 5,
+      "shuffle": true,
+      "random_state": 42,
+      "preprocessing_per_fold": "clone(preprocessor) di-fit ulang"
+    }
+  },
+  "versi": {
+    "python": "3.13.15",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1"
+  },
+  "berkas_keluaran": [
+    "experiments\\candidate_models\\hdbscan_per_moda.csv",
+    "experiments\\candidate_models\\konfigurasi_eksperimen_m2.json",
+    "experiments\\candidate_models\\perbandingan_model_milestone2.csv",
+    "experiments\\candidate_models\\stabilitas_5fold_milestone2.csv",
+    "experiments\\candidate_models\\tuning_hdbscan.csv",
+    "results\\figures\\m2_01_tuning_hdbscan.png",
+    "results\\figures\\m2_02_hasil_hdbscan.png",
+    "results\\figures\\m2_03_hierarki_hdbscan.png",
+    "results\\figures\\m2_04_perbandingan_metrik.png",
+    "results\\figures\\m2_05_stabilitas_5fold.png",
+    "results\\figures\\m2_06_ari_antarmodel.png"
+  ]
+}

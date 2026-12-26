@@ -1,0 +1,25 @@
+{
+  "K-Means": {
+    "fitur": "B1-libur0.7",
+    "init": "k-means++",
+    "n_clusters": 4
+  },
+  "Agglomerative": {
+    "fitur": "B1-libur0.7",
+    "linkage": "ward",
+    "n_clusters": 4
+  },
+  "GMM": {
+    "covariance_type": "full",
+    "fitur": "B1-libur0.7",
+    "n_components": 4,
+    "reg_covar": 0.001
+  },
+  "HDBSCAN": {
+    "cluster_selection_epsilon": 0.0,
+    "cluster_selection_method": "eom",
+    "fitur": "B1-libur0.7",
+    "min_cluster_size": 2,
+    "min_samples": 1
+  }
+}

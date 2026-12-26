@@ -1,0 +1,117 @@
+{
+  "project_id": "B02",
+  "judul": "Pola Penggunaan Transportasi Umum Berdasarkan Waktu dan Jenis Layanan",
+  "metode": "Clustering",
+  "milestone": 5,
+  "random_seed": 42,
+  "model_dievaluasi": {
+    "K-Means": {
+      "n_clusters": 4,
+      "n_init": 10,
+      "random_state": 42
+    },
+    "fitur": [
+      "log_rata_penumpang",
+      "log_rasio_weekend_weekday",
+      "cv_harian"
+    ],
+    "pembanding": {
+      "HDBSCAN": {
+        "min_cluster_size": 2,
+        "min_samples": 2,
+        "cluster_selection_method": "eom",
+        "metric": "euclidean",
+        "copy": true
+      }
+    }
+  },
+  "unit_diagnostik": {
+    "mingguan": "moda x minggu Senin-Minggu (7 hari lengkap)",
+    "bulanan": "moda x bulan",
+    "salah": "centroid terdekat berbeda dengan cluster moda",
+    "margin": "(jarak centroid lain terdekat - jarak centroid sendiri) / jumlah keduanya"
+  },
+  "eksperimen": {
+    "1_error_distribution": "penugasan mingguan dan bulanan, margin, kasus terburuk, karakteristik",
+    "2_segmen": [
+      "cluster",
+      "ukuran cluster",
+      "tahun",
+      "minggu sekolah vs libur sekolah (Bus Sekolah < 25% median)"
+    ],
+    "3_sensitivitas": {
+      "ambang_margin": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5
+      ],
+      "k": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "preprocessing": [
+        "Acuan (Sabtu+Minggu, rata-rata, nol KRL/KCI = NaN)",
+        "Akhir pekan = Minggu saja",
+        "Akhir pekan = Sabtu saja",
+        "Statistik median",
+        "Nol KRL/KCI tetap 0"
+      ]
+    },
+    "4_kurva": "silhouette analysis k = 3, 4, 5",
+    "5_learning_curve": {
+      "fraksi_hari_train": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "ulangan": 20
+    },
+    "6_robustness": {
+      "inisialisasi": "100 seed, n_init = 1",
+      "bootstrap_tanggal": 100,
+      "noise_harian_sigma": [
+        0.05,
+        0.1,
+        0.2,
+        0.3,
+        0.5
+      ],
+      "noise_fitur_sigma_z": [
+        0.1,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "ulangan_noise": 50,
+      "per_bulan": true,
+      "skenario_data": [
+        "Kondisi awal (data penuh)",
+        "Tanpa KRL Desember 2025 (lonjakan)",
+        "Nol KRL/KCI 16-17 Des 2024 tetap 0",
+        "Tanpa TransJakarta 2026 (dugaan perubahan pencatatan)",
+        "Hanya 2024",
+        "Hanya 2025",
+        "Hanya 2026"
+      ]
+    }
+  },
+  "versi": {
+    "python": "3.13.15",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1"
+  }
+}

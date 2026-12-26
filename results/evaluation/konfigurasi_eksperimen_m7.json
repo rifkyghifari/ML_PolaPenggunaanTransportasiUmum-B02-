@@ -1,0 +1,55 @@
+{
+  "project_id": "B02",
+  "judul": "Pola Penggunaan Transportasi Umum Berdasarkan Waktu dan Jenis Layanan",
+  "metode": "Clustering",
+  "milestone": 7,
+  "random_seed": 42,
+  "model_final": {
+    "model": "KMeans",
+    "fitur": "B1",
+    "fitur_kolom": [
+      "log_rata_penumpang",
+      "log_rasio_weekend_weekday",
+      "cv_harian"
+    ],
+    "preprocessing": "nol KRL/KCI 16-17 Des 2024 -> NaN; log1p rata-rata; log rasio; StandardScaler",
+    "params": {
+      "n_clusters": 4,
+      "init": "k-means++",
+      "n_init": 10,
+      "random_state": 42
+    }
+  },
+  "interpretasi": {
+    "profil": "centroid dibalik ke satuan asli (expm1, exp)",
+    "kepentingan_fitur": [
+      "R2 variansi fitur dijelaskan cluster",
+      "permutation importance eksak (8! permutasi, penugasan ke centroid final)",
+      "drop-column: fit ulang tanpa satu fitur, ARI"
+    ],
+    "pola_waktu": "indeks penumpang / rata-rata moda per hari dalam minggu dan per bulan"
+  },
+  "analisis_kesalahan": {
+    "unit": "moda x minggu Senin-Minggu lengkap",
+    "salah": "centroid terdekat != cluster moda",
+    "kondisi": {
+      "libur_nasional": "hari libur terdeteksi M6 (tau = 0,7)",
+      "libur_sekolah": "rata-rata Bus Sekolah < 25% median mingguan (M5)"
+    }
+  },
+  "robustness": {
+    "inisialisasi": "n_init 1 dan 10, seed 0-99",
+    "bootstrap": "200 resample tanggal, rng seed 42",
+    "temporal": "fit 2024-2025, uji 2026 (data penuh dan per bulan)"
+  },
+  "versi": {
+    "python": "3.13.15",
+    "os": "Windows-11-10.0.26300-SP0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2"
+  }
+}

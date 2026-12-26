@@ -1,0 +1,84 @@
+Menjalankan notebooks/01_data_understanding.ipynb ...
+  selesai dalam 5 detik
+Menjalankan notebooks/02_eda.ipynb ...
+  selesai dalam 6 detik
+Menjalankan notebooks/03_preprocessing.ipynb ...
+  selesai dalam 5 detik
+Menjalankan notebooks/04_baseline_model.ipynb ...
+  selesai dalam 5 detik
+Menjalankan notebooks/05_candidate_models.ipynb ...
+  selesai dalam 12 detik
+Menjalankan notebooks/06_advanced_experiments.ipynb ...
+  selesai dalam 40 detik
+Menjalankan notebooks/07_hyperparameter_tuning.ipynb ...
+  selesai dalam 25 detik
+Menjalankan notebooks/08_model_comparison.ipynb ...
+  selesai dalam 11 detik
+Menjalankan notebooks/09_final_model_evaluation.ipynb ...
+  selesai dalam 11 detik
+milestone                                                               file                   status
+        1                                      data/processed/fitur_moda.csv                     sama
+        1               experiments/baseline/hasil_eksperimen_milestone1.csv                     sama
+        1                                   data/processed/penumpang_raw.csv                     sama
+        2                  experiments/candidate_models/hdbscan_per_moda.csv                     sama
+        2        experiments/candidate_models/konfigurasi_eksperimen_m2.json                     sama
+        2     experiments/candidate_models/perbandingan_model_milestone2.csv                     sama
+        2       experiments/candidate_models/stabilitas_5fold_milestone2.csv                     sama
+        2                    experiments/candidate_models/tuning_hdbscan.csv                     sama
+        3              experiments/feature_experiments/dokumentasi_fitur.csv                     sama
+        3          experiments/feature_experiments/fitur_sebelum_sesudah.csv                     sama
+        3     experiments/feature_experiments/konfigurasi_eksperimen_m3.json                     sama
+        3          experiments/feature_experiments/kscan_per_konfigurasi.csv                     sama
+        3  experiments/feature_experiments/perbandingan_fitur_milestone3.csv                     sama
+        3               experiments/feature_experiments/seleksi_per_fold.csv                     sama
+        3    experiments/feature_experiments/stabilitas_5fold_milestone3.csv                     sama
+        4       experiments/feature_experiments/dokumentasi_representasi.csv                     sama
+        4     experiments/feature_experiments/konfigurasi_eksperimen_m4.json                     sama
+        4               experiments/feature_experiments/kscan_milestone4.csv                     sama
+        4  experiments/feature_experiments/leave_one_moda_out_milestone4.csv                     sama
+        4      experiments/feature_experiments/partisi_deret_waktu_per_k.csv sama (tanpa kolom waktu)
+        4  experiments/feature_experiments/perbandingan_model_milestone4.csv sama (tanpa kolom waktu)
+        4    experiments/feature_experiments/stabilitas_5fold_milestone4.csv                     sama
+        5                         results/error_analysis/analisis_segmen.csv                     sama
+        5              results/error_analysis/konfigurasi_eksperimen_m5.json                     sama
+        5                          results/error_analysis/learning_curve.csv                     sama
+        5                       results/error_analysis/penugasan_bulanan.csv                     sama
+        5                      results/error_analysis/penugasan_mingguan.csv                     sama
+        5                         results/error_analysis/robustness_init.csv                     sama
+        5     results/error_analysis/robustness_moda_berubah_noise_fitur.csv                     sama
+        5                  results/error_analysis/robustness_noise_fitur.csv                     sama
+        5                 results/error_analysis/robustness_noise_harian.csv                     sama
+        5                    results/error_analysis/robustness_per_bulan.csv                     sama
+        5                results/error_analysis/robustness_skenario_data.csv                     sama
+        5              results/error_analysis/sensitivitas_ambang_margin.csv                     sama
+        5                  results/error_analysis/sensitivitas_parameter.csv                     sama
+        6                        models/final_model/centroid_model_final.csv                     sama
+        6 experiments/hyperparameter_tuning/hari_libur_terdeteksi_tau0.7.csv                     sama
+        6           experiments/hyperparameter_tuning/hasil_tuning_semua.csv sama (tanpa kolom waktu)
+        6      experiments/hyperparameter_tuning/hyperparameter_terbaik.json                     sama
+        6   experiments/hyperparameter_tuning/konfigurasi_eksperimen_m6.json                     sama
+        6                           models/final_model/label_model_final.csv                     sama
+        6           experiments/model_comparison/model_comparison_matrix.csv sama (tanpa kolom waktu)
+        6      experiments/hyperparameter_tuning/pengaruh_hyperparameter.csv                     sama
+        6     experiments/model_comparison/perbandingan_model_milestone6.csv sama (tanpa kolom waktu)
+        7             results/error_analysis/analisis_kesalahan_mingguan.csv                     sama
+        7                              results/evaluation/evaluasi_final.csv                     sama
+        7                     results/evaluation/evaluasi_final_per_moda.csv                     sama
+        7                 results/evaluation/interpretasi_profil_cluster.csv                     sama
+        7                           results/evaluation/kepentingan_fitur.csv                     sama
+        7               results/error_analysis/kesalahan_kapal_per_bulan.csv                     sama
+        7                  results/evaluation/konfigurasi_eksperimen_m7.json                     sama
+        7                     reproducibility/lingkungan_dan_reproduksi.json                     sama
+        7                        results/evaluation/profil_waktu_cluster.csv                     sama
+        7                           results/evaluation/profil_waktu_moda.csv                     sama
+        7                         results/tables/ringkasan_data_per_moda.csv                     sama
+        7         results/error_analysis/ringkasan_kesalahan_per_kondisi.csv                     sama
+        7            results/error_analysis/ringkasan_kesalahan_per_moda.csv                     sama
+        7                     results/tables/ringkasan_perjalanan_proyek.csv                     sama
+        7                        results/evaluation/ringkasan_robustness.csv                     sama
+        7                        results/evaluation/robustness_bootstrap.csv                     sama
+        7                         results/evaluation/robustness_temporal.csv                     sama
+ringkasan                                           models/model_config.json                     sama
+ringkasan                             reproducibility/experiment_config.json                     sama
+
+61 dari 61 file hasil M1-M7 tereproduksi; berkas ringkasan sama: 2 dari 2.

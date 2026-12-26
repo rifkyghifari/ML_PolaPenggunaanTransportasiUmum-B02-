@@ -1,0 +1,8 @@
+uji,sumber,hasil,kesimpulan
+Inisialisasi n_init = 1 (100 seed),M7,100% partisi sama,satu inisialisasi pun selalu menemukan partisi yang sama
+Inisialisasi n_init = 10 (100 seed),M7,100% partisi sama,pengaturan model final stabil
+Bootstrap hari (200 ulangan),M7,100% partisi sama; silhouette 0.536 ± 0.004,tidak bergantung pada hari tertentu
+"Validasi temporal (fit 2024-2025, uji 2026)",M7,100% moda sama (termasuk MIKROTRANS); salah moda-bulan 1.6%,pola 2024-2025 masih berlaku pada 2026; bukan bukti untuk moda baru
+"Noise harian multiplikatif σ s.d. 0,5",M5,ARI minimum 1.00,tahan terhadap gangguan harian
+Skenario data bermasalah dan per tahun,M5,ARI minimum 1.00 pada 7 skenario,tidak bergantung pada keputusan pembersihan data
+"Noise pada fitur (skala standar) σ = 0,25 / 1,0",M5,ARI 0.85 / 0.29,batas: gangguan besar langsung pada fitur mengubah partisi

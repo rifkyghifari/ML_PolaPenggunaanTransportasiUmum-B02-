@@ -1,0 +1,7 @@
+konfigurasi,jumlah_fitur,fitur,fitur_ditambah_vs_A,fitur_dihapus_vs_A
+A. Original,3,"log_rata_penumpang, rasio_weekend_weekday, cv_harian",-,-
+B1. Transformasi,3,"log_rata_penumpang, log_rasio_weekend_weekday, cv_harian",log_rasio_weekend_weekday,rasio_weekend_weekday
+B2. Penambahan,6,"log_rata_penumpang, rasio_weekend_weekday, cv_harian, cv_bulanan, cv_mingguan, log_rasio_puncak","cv_bulanan, cv_mingguan, log_rasio_puncak",-
+B. Engineered,6,"log_rata_penumpang, log_rasio_weekend_weekday, cv_harian, cv_bulanan, cv_mingguan, log_rasio_puncak","log_rasio_weekend_weekday, cv_bulanan, cv_mingguan, log_rasio_puncak",rasio_weekend_weekday
+C. Selected,2,"log_rata_penumpang, rasio_weekend_weekday",-,cv_harian
+D. Engineered+Selected,2,"log_rata_penumpang, log_rasio_weekend_weekday",log_rasio_weekend_weekday,"rasio_weekend_weekday, cv_harian"

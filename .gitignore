@@ -1,0 +1,13 @@
+# Lingkungan Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Sistem operasi / editor
+.DS_Store
+Thumbs.db
+.vscode/

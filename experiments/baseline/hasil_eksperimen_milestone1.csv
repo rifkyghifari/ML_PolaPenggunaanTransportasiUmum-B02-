@@ -1,0 +1,6 @@
+peran,model,validasi,silhouette,davies_bouldin,calinski_harabasz,silhouette_fold_rata2,silhouette_fold_std,ARI_fold_rata2
+Baseline,K-Means (k=3),5-fold pada tanggal (uji kestabilan),0.4353770257339711,0.6186228018059988,10.16317922913294,0.4352062571172273,0.004701277321577765,1.0
+Kandidat 1,K-Means (k=4),5-fold pada tanggal (uji kestabilan),0.5330880936439159,0.2048672821178611,39.927783536671335,0.5328985967708199,0.001922374129759706,1.0
+Kandidat 2,Agglomerative (k=4),5-fold pada tanggal (uji kestabilan),0.5330880936439159,0.20486728211786107,39.92778353667133,0.5328985967708199,0.001922374129759706,1.0
+Kandidat 3,GMM (diag) (k=4),Tidak diuji 5-fold; dibandingkan dengan K-Means (ARI),0.5330880936439159,0.2048672821178611,39.927783536671335,,,
+Kandidat 4,Agglomerative (average) (k=4),Tidak diuji 5-fold; dibandingkan dengan K-Means (ARI),0.5330880936439159,0.2048672821178611,39.927783536671335,,,

@@ -1,0 +1,97 @@
+{
+  "project_id": "B02",
+  "milestone": 3,
+  "random_seed": 42,
+  "data": {
+    "file": "..\\data\\raw\\jumlah-penumpang-angkutan-umum-yang-terlayani-per-hari-komponen-data.xls",
+    "baris": 7061,
+    "moda": 8
+  },
+  "preprocessing_harian": "nol KRL/KCI 16-17 Des 2024 -> NaN (sama dengan Milestone 1)",
+  "fitur_dasar": {
+    "rata_penumpang": "mean harian",
+    "rasio_weekend_weekday": "mean akhir pekan / mean hari kerja",
+    "cv_harian": "std / mean harian",
+    "cv_bulanan": "std / mean dari rata-rata tiap bulan",
+    "cv_mingguan": "std / mean dari rata-rata tiap hari dalam seminggu",
+    "rasio_puncak": "kuantil 0,95 / median harian"
+  },
+  "transformasi": {
+    "log_rata_penumpang": "log1p",
+    "rasio_weekend_weekday": "tidak ada",
+    "log_rasio_weekend_weekday": "log",
+    "cv_harian": "tidak ada",
+    "cv_bulanan": "tidak ada",
+    "cv_mingguan": "tidak ada",
+    "log_rasio_puncak": "log"
+  },
+  "scaling": "StandardScaler, di-fit pada data yang dipakai (per fold pada uji 5-fold)",
+  "konfigurasi_fitur": {
+    "A. Original": [
+      "log_rata_penumpang",
+      "rasio_weekend_weekday",
+      "cv_harian"
+    ],
+    "B1. Transformasi": [
+      "log_rata_penumpang",
+      "log_rasio_weekend_weekday",
+      "cv_harian"
+    ],
+    "B2. Penambahan": [
+      "log_rata_penumpang",
+      "rasio_weekend_weekday",
+      "cv_harian",
+      "cv_bulanan",
+      "cv_mingguan",
+      "log_rasio_puncak"
+    ],
+    "B. Engineered": [
+      "log_rata_penumpang",
+      "log_rasio_weekend_weekday",
+      "cv_harian",
+      "cv_bulanan",
+      "cv_mingguan",
+      "log_rasio_puncak"
+    ],
+    "C. Selected": [
+      "log_rata_penumpang",
+      "rasio_weekend_weekday"
+    ],
+    "D. Engineered+Selected": [
+      "log_rata_penumpang",
+      "log_rasio_weekend_weekday"
+    ]
+  },
+  "seleksi_fitur": {
+    "tahap_1": "filter |Spearman| >= 0.8",
+    "tahap_2": "eliminasi mundur selama partisi K-Means k = 4 tidak berubah (ARI = 1)",
+    "dijalankan_ulang_per_fold": true
+  },
+  "model": {
+    "K-Means": {
+      "n_clusters": 4,
+      "n_init": 10,
+      "random_state": 42
+    },
+    "HDBSCAN": {
+      "min_cluster_size": 2,
+      "min_samples": 2,
+      "cluster_selection_method": "eom",
+      "metric": "euclidean",
+      "copy": true
+    }
+  },
+  "validasi": {
+    "metode": "KFold pada tanggal unik",
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42
+  },
+  "versi": {
+    "python": "3.13.15",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1"
+  }
+}

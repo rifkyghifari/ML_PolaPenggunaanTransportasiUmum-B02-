@@ -1,0 +1,21 @@
+eksperimen,fold,silhouette,ARI_vs_data_penuh
+A. Model terbaik (periode penuh),Fold 1,0.5369981096962236,1.0
+A. Model terbaik (periode penuh),Fold 2,0.5366310510381864,1.0
+A. Model terbaik (periode penuh),Fold 3,0.5395317020307601,1.0
+A. Model terbaik (periode penuh),Fold 4,0.5368914137325167,1.0
+A. Model terbaik (periode penuh),Fold 5,0.5379670112837744,1.0
+A'. Model terbaik (periode bersama),Fold 1,0.5463523438510061,1.0
+A'. Model terbaik (periode bersama),Fold 2,0.5522247538342206,1.0
+A'. Model terbaik (periode bersama),Fold 3,0.5507592513593104,1.0
+A'. Model terbaik (periode bersama),Fold 4,0.552004375671391,1.0
+A'. Model terbaik (periode bersama),Fold 5,0.5476322414493242,1.0
+B. Deret waktu relatif,Fold 1,0.3240538192192194,1.0
+B. Deret waktu relatif,Fold 2,0.2985569330139881,1.0
+B. Deret waktu relatif,Fold 3,0.3212330118189832,1.0
+B. Deret waktu relatif,Fold 4,0.31593164455796696,1.0
+B. Deret waktu relatif,Fold 5,0.29890771235938396,1.0
+C. Komponen waktu + skala,Fold 1,0.5399000167118242,1.0
+C. Komponen waktu + skala,Fold 2,0.5592953596193264,1.0
+C. Komponen waktu + skala,Fold 3,0.5401804539349446,1.0
+C. Komponen waktu + skala,Fold 4,0.5571790843561403,1.0
+C. Komponen waktu + skala,Fold 5,0.5524875333043247,1.0

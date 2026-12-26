@@ -1,0 +1,5 @@
+,nama_cluster,anggota,penumpang_per_hari_centroid,rasio_weekend_weekday_centroid,cv_harian_centroid
+C0,Komuter massal,"KRL, MIKROTRANS, MRT, TransJakarta",491320.0,0.6910500953127253,0.25461736937711793
+C1,Layanan sekolah,Bus Sekolah,24240.0,0.05564704779312585,0.8433775260945474
+C2,Layanan khusus stabil,"KCI Bandara, LRT",4790.0,0.8732541479346028,0.26792154423618214
+C3,Rekreasi,Kapal,3360.0,2.6749552370080707,0.9673386822454875

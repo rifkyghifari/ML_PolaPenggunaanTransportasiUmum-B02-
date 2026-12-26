@@ -1,0 +1,11 @@
+fold,konfigurasi,fitur_terpilih,sama_dengan_data_penuh
+Fold 1,C. Selected,"log_rata_penumpang, rasio_weekend_weekday",True
+Fold 1,D. Engineered+Selected,"log_rata_penumpang, log_rasio_weekend_weekday",True
+Fold 2,C. Selected,"log_rata_penumpang, rasio_weekend_weekday",True
+Fold 2,D. Engineered+Selected,"log_rata_penumpang, log_rasio_weekend_weekday",True
+Fold 3,C. Selected,"log_rata_penumpang, rasio_weekend_weekday",True
+Fold 3,D. Engineered+Selected,"log_rata_penumpang, log_rasio_weekend_weekday",True
+Fold 4,C. Selected,"log_rata_penumpang, rasio_weekend_weekday",True
+Fold 4,D. Engineered+Selected,"log_rata_penumpang, log_rasio_weekend_weekday",True
+Fold 5,C. Selected,"log_rata_penumpang, rasio_weekend_weekday",True
+Fold 5,D. Engineered+Selected,"log_rata_penumpang, log_rasio_weekend_weekday",True

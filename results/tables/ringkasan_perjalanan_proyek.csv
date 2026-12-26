@@ -1,0 +1,7 @@
+milestone,kegiatan,hasil_utama
+M1,"EDA, preprocessing, baseline dan 4 kandidat",baseline K-Means k=3: 0.435; K-Means k=4: 0.533
+M2,Model tambahan HDBSCAN + tuning 18 kombinasi,HDBSCAN: 0.533; Bus Sekolah dan Kapal = noise
+M3,"Feature engineering dan seleksi (konfigurasi A, B1, B2, B, C, D)",B1 (log rasio) terpilih: 0.538
+M4,Representasi deret waktu dan PCA,tidak lebih baik; K-Means k=4 + B1 dipertahankan (0.538)
+M5,Evaluasi diagnostik (6 eksperimen),"gagal pada Kapal (29,5% minggu) dan Bus Sekolah (7,2%); stabil kecuali saat fitur diberi noise besar"
+M6,Grid Search 4 keluarga model (530 kombinasi x 5 fold),"model final K-Means k=4 + B1, silhouette validasi 0.534 ± 0.006"

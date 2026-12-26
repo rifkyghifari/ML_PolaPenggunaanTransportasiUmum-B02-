@@ -1,0 +1,669 @@
+{
+  "M2": {
+    "project_id": "B02",
+    "milestone": 2,
+    "random_seed": 42,
+    "data": {
+      "file": "..\\data\\raw\\jumlah-penumpang-angkutan-umum-yang-terlayani-per-hari-komponen-data.xls",
+      "baris": 7061,
+      "moda": 8,
+      "periode": [
+        "2024-01-01",
+        "2026-08-31"
+      ]
+    },
+    "preprocessing": {
+      "nol_menjadi_nan": "KRL dan KCI COMMUTER BANDARA bernilai 0 (16-17 Des 2024)",
+      "agregasi": "1 baris per moda",
+      "fitur": [
+        "log_rata_penumpang",
+        "rasio_weekend_weekday",
+        "cv_harian"
+      ],
+      "transformasi": "log1p + StandardScaler (rata_penumpang); StandardScaler (rasio_weekend_weekday, cv_harian)"
+    },
+    "model": {
+      "Baseline": {
+        "algoritma": "KMeans",
+        "n_clusters": 3,
+        "n_init": 10,
+        "random_state": 42
+      },
+      "Kandidat 1": {
+        "algoritma": "KMeans",
+        "n_clusters": 4,
+        "n_init": 10,
+        "random_state": 42
+      },
+      "Kandidat 2": {
+        "algoritma": "AgglomerativeClustering",
+        "n_clusters": 4,
+        "linkage": "ward"
+      },
+      "Kandidat 3": {
+        "algoritma": "GaussianMixture",
+        "n_components": 4,
+        "covariance_type": "diag",
+        "reg_covar": 0.001,
+        "n_init": 10,
+        "random_state": 42
+      },
+      "Kandidat 4": {
+        "algoritma": "AgglomerativeClustering",
+        "n_clusters": 4,
+        "linkage": "average"
+      },
+      "Kandidat 5 (M2)": {
+        "algoritma": "HDBSCAN",
+        "min_cluster_size": 2,
+        "min_samples": 2,
+        "cluster_selection_method": "eom",
+        "metric": "euclidean",
+        "copy": true
+      }
+    },
+    "tuning_hdbscan": {
+      "grid": {
+        "min_cluster_size": [
+          2,
+          3,
+          4
+        ],
+        "min_samples": [
+          1,
+          2,
+          3
+        ],
+        "cluster_selection_method": [
+          "eom",
+          "leaf"
+        ]
+      },
+      "aturan_pemilihan": [
+        "minimal 2 cluster terbentuk",
+        "noise paling sedikit",
+        "silhouette tertinggi",
+        "nilai default scikit-learn jika seri"
+      ]
+    },
+    "evaluasi": {
+      "metrik": [
+        "silhouette",
+        "davies_bouldin",
+        "calinski_harabasz",
+        "ARI",
+        "jumlah_noise",
+        "silhouette_tanpa_noise"
+      ],
+      "perlakuan_noise": "setiap titik noise dihitung sebagai cluster beranggota satu",
+      "validasi": {
+        "metode": "KFold pada tanggal unik",
+        "n_splits": 5,
+        "shuffle": true,
+        "random_state": 42,
+        "preprocessing_per_fold": "clone(preprocessor) di-fit ulang"
+      }
+    },
+    "versi": {
+      "python": "3.13.15",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1"
+    },
+    "berkas_keluaran": [
+      "experiments\\candidate_models\\hdbscan_per_moda.csv",
+      "experiments\\candidate_models\\konfigurasi_eksperimen_m2.json",
+      "experiments\\candidate_models\\perbandingan_model_milestone2.csv",
+      "experiments\\candidate_models\\stabilitas_5fold_milestone2.csv",
+      "experiments\\candidate_models\\tuning_hdbscan.csv",
+      "results\\figures\\m2_01_tuning_hdbscan.png",
+      "results\\figures\\m2_02_hasil_hdbscan.png",
+      "results\\figures\\m2_03_hierarki_hdbscan.png",
+      "results\\figures\\m2_04_perbandingan_metrik.png",
+      "results\\figures\\m2_05_stabilitas_5fold.png",
+      "results\\figures\\m2_06_ari_antarmodel.png"
+    ]
+  },
+  "M3": {
+    "project_id": "B02",
+    "milestone": 3,
+    "random_seed": 42,
+    "data": {
+      "file": "..\\data\\raw\\jumlah-penumpang-angkutan-umum-yang-terlayani-per-hari-komponen-data.xls",
+      "baris": 7061,
+      "moda": 8
+    },
+    "preprocessing_harian": "nol KRL/KCI 16-17 Des 2024 -> NaN (sama dengan Milestone 1)",
+    "fitur_dasar": {
+      "rata_penumpang": "mean harian",
+      "rasio_weekend_weekday": "mean akhir pekan / mean hari kerja",
+      "cv_harian": "std / mean harian",
+      "cv_bulanan": "std / mean dari rata-rata tiap bulan",
+      "cv_mingguan": "std / mean dari rata-rata tiap hari dalam seminggu",
+      "rasio_puncak": "kuantil 0,95 / median harian"
+    },
+    "transformasi": {
+      "log_rata_penumpang": "log1p",
+      "rasio_weekend_weekday": "tidak ada",
+      "log_rasio_weekend_weekday": "log",
+      "cv_harian": "tidak ada",
+      "cv_bulanan": "tidak ada",
+      "cv_mingguan": "tidak ada",
+      "log_rasio_puncak": "log"
+    },
+    "scaling": "StandardScaler, di-fit pada data yang dipakai (per fold pada uji 5-fold)",
+    "konfigurasi_fitur": {
+      "A. Original": [
+        "log_rata_penumpang",
+        "rasio_weekend_weekday",
+        "cv_harian"
+      ],
+      "B1. Transformasi": [
+        "log_rata_penumpang",
+        "log_rasio_weekend_weekday",
+        "cv_harian"
+      ],
+      "B2. Penambahan": [
+        "log_rata_penumpang",
+        "rasio_weekend_weekday",
+        "cv_harian",
+        "cv_bulanan",
+        "cv_mingguan",
+        "log_rasio_puncak"
+      ],
+      "B. Engineered": [
+        "log_rata_penumpang",
+        "log_rasio_weekend_weekday",
+        "cv_harian",
+        "cv_bulanan",
+        "cv_mingguan",
+        "log_rasio_puncak"
+      ],
+      "C. Selected": [
+        "log_rata_penumpang",
+        "rasio_weekend_weekday"
+      ],
+      "D. Engineered+Selected": [
+        "log_rata_penumpang",
+        "log_rasio_weekend_weekday"
+      ]
+    },
+    "seleksi_fitur": {
+      "tahap_1": "filter |Spearman| >= 0.8",
+      "tahap_2": "eliminasi mundur selama partisi K-Means k = 4 tidak berubah (ARI = 1)",
+      "dijalankan_ulang_per_fold": true
+    },
+    "model": {
+      "K-Means": {
+        "n_clusters": 4,
+        "n_init": 10,
+        "random_state": 42
+      },
+      "HDBSCAN": {
+        "min_cluster_size": 2,
+        "min_samples": 2,
+        "cluster_selection_method": "eom",
+        "metric": "euclidean",
+        "copy": true
+      }
+    },
+    "validasi": {
+      "metode": "KFold pada tanggal unik",
+      "n_splits": 5,
+      "shuffle": true,
+      "random_state": 42
+    },
+    "versi": {
+      "python": "3.13.15",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1"
+    }
+  },
+  "M4": {
+    "project_id": "B02",
+    "milestone": 4,
+    "random_seed": 42,
+    "data": {
+      "file": "..\\data\\raw\\jumlah-penumpang-angkutan-umum-yang-terlayani-per-hari-komponen-data.xls",
+      "baris": 7061,
+      "moda": 8,
+      "periode_penuh": [
+        "2024-01-01",
+        "2026-08-31"
+      ],
+      "periode_bersama": [
+        "2026-01-01",
+        "2026-08-31"
+      ],
+      "hari_periode_bersama": 243
+    },
+    "preprocessing_harian": "nol KRL/KCI 16-17 Des 2024 -> NaN (sama dengan Milestone 1)",
+    "eksperimen": {
+      "A": {
+        "representasi": "fitur ringkasan B1",
+        "fitur": [
+          "log_rata_penumpang",
+          "log_rasio_weekend_weekday",
+          "cv_harian"
+        ],
+        "periode": "penuh"
+      },
+      "A'": {
+        "representasi": "fitur ringkasan B1",
+        "fitur": [
+          "log_rata_penumpang",
+          "log_rasio_weekend_weekday",
+          "cv_harian"
+        ],
+        "periode": "bersama"
+      },
+      "B": {
+        "representasi": "indeks harian relatif (penumpang / rata-rata moda)",
+        "periode": "bersama"
+      },
+      "C": {
+        "representasi": "PCA indeks harian relatif + log rata-rata penumpang",
+        "n_komponen": 2,
+        "aturan_n_komponen": "variansi kumulatif >= 90%",
+        "periode": "bersama"
+      }
+    },
+    "model": {
+      "K-Means": {
+        "n_clusters": 4,
+        "n_init": 10,
+        "random_state": 42
+      },
+      "HDBSCAN": {
+        "min_cluster_size": 2,
+        "min_samples": 2,
+        "cluster_selection_method": "eom",
+        "metric": "euclidean",
+        "copy": true
+      },
+      "pemeriksaan": "AgglomerativeClustering(n_clusters=4, linkage='average')"
+    },
+    "evaluasi": {
+      "metrik": [
+        "silhouette",
+        "davies_bouldin",
+        "k_terbaik (k = 2-6)",
+        "ARI_vs_A",
+        "selisih_pola_waktu",
+        "selisih_skala",
+        "jumlah noise HDBSCAN"
+      ],
+      "validasi_1": {
+        "metode": "KFold pada tanggal unik",
+        "n_splits": 5,
+        "shuffle": true,
+        "random_state": 42
+      },
+      "validasi_2": "leave-one-moda-out, k = jumlah cluster tersisa",
+      "representasi_dihitung_ulang_per_fold": true
+    },
+    "versi": {
+      "python": "3.13.15",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1"
+    }
+  },
+  "M5": {
+    "project_id": "B02",
+    "judul": "Pola Penggunaan Transportasi Umum Berdasarkan Waktu dan Jenis Layanan",
+    "metode": "Clustering",
+    "milestone": 5,
+    "random_seed": 42,
+    "model_dievaluasi": {
+      "K-Means": {
+        "n_clusters": 4,
+        "n_init": 10,
+        "random_state": 42
+      },
+      "fitur": [
+        "log_rata_penumpang",
+        "log_rasio_weekend_weekday",
+        "cv_harian"
+      ],
+      "pembanding": {
+        "HDBSCAN": {
+          "min_cluster_size": 2,
+          "min_samples": 2,
+          "cluster_selection_method": "eom",
+          "metric": "euclidean",
+          "copy": true
+        }
+      }
+    },
+    "unit_diagnostik": {
+      "mingguan": "moda x minggu Senin-Minggu (7 hari lengkap)",
+      "bulanan": "moda x bulan",
+      "salah": "centroid terdekat berbeda dengan cluster moda",
+      "margin": "(jarak centroid lain terdekat - jarak centroid sendiri) / jumlah keduanya"
+    },
+    "eksperimen": {
+      "1_error_distribution": "penugasan mingguan dan bulanan, margin, kasus terburuk, karakteristik",
+      "2_segmen": [
+        "cluster",
+        "ukuran cluster",
+        "tahun",
+        "minggu sekolah vs libur sekolah (Bus Sekolah < 25% median)"
+      ],
+      "3_sensitivitas": {
+        "ambang_margin": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5
+        ],
+        "k": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "preprocessing": [
+          "Acuan (Sabtu+Minggu, rata-rata, nol KRL/KCI = NaN)",
+          "Akhir pekan = Minggu saja",
+          "Akhir pekan = Sabtu saja",
+          "Statistik median",
+          "Nol KRL/KCI tetap 0"
+        ]
+      },
+      "4_kurva": "silhouette analysis k = 3, 4, 5",
+      "5_learning_curve": {
+        "fraksi_hari_train": [
+          0.02,
+          0.05,
+          0.1,
+          0.2,
+          0.3,
+          0.5,
+          0.7,
+          0.9
+        ],
+        "ulangan": 20
+      },
+      "6_robustness": {
+        "inisialisasi": "100 seed, n_init = 1",
+        "bootstrap_tanggal": 100,
+        "noise_harian_sigma": [
+          0.05,
+          0.1,
+          0.2,
+          0.3,
+          0.5
+        ],
+        "noise_fitur_sigma_z": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "ulangan_noise": 50,
+        "per_bulan": true,
+        "skenario_data": [
+          "Kondisi awal (data penuh)",
+          "Tanpa KRL Desember 2025 (lonjakan)",
+          "Nol KRL/KCI 16-17 Des 2024 tetap 0",
+          "Tanpa TransJakarta 2026 (dugaan perubahan pencatatan)",
+          "Hanya 2024",
+          "Hanya 2025",
+          "Hanya 2026"
+        ]
+      }
+    },
+    "versi": {
+      "python": "3.13.15",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1"
+    }
+  },
+  "M6": {
+    "project_id": "B02",
+    "judul": "Pola Penggunaan Transportasi Umum Berdasarkan Waktu dan Jenis Layanan",
+    "metode": "Clustering",
+    "milestone": 6,
+    "random_seed": 42,
+    "baseline": {
+      "model": "K-Means",
+      "fitur": "A",
+      "params": {
+        "n_clusters": 3,
+        "init": "k-means++"
+      }
+    },
+    "search_space": {
+      "K-Means": {
+        "fitur": [
+          "A",
+          "B1",
+          "B1-libur0.6",
+          "B1-libur0.7",
+          "B1-libur0.8"
+        ],
+        "n_clusters": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "init": [
+          "k-means++",
+          "random"
+        ]
+      },
+      "Agglomerative": {
+        "fitur": [
+          "A",
+          "B1",
+          "B1-libur0.6",
+          "B1-libur0.7",
+          "B1-libur0.8"
+        ],
+        "n_clusters": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "linkage": [
+          "ward",
+          "complete",
+          "average",
+          "single"
+        ]
+      },
+      "GMM": {
+        "fitur": [
+          "A",
+          "B1",
+          "B1-libur0.6",
+          "B1-libur0.7",
+          "B1-libur0.8"
+        ],
+        "n_components": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "covariance_type": [
+          "full",
+          "tied",
+          "diag",
+          "spherical"
+        ],
+        "reg_covar": [
+          0.001,
+          0.01
+        ]
+      },
+      "HDBSCAN": {
+        "fitur": [
+          "A",
+          "B1",
+          "B1-libur0.6",
+          "B1-libur0.7",
+          "B1-libur0.8"
+        ],
+        "min_cluster_size": [
+          2,
+          3,
+          4
+        ],
+        "min_samples": [
+          1,
+          2,
+          3
+        ],
+        "cluster_selection_method": [
+          "eom",
+          "leaf"
+        ],
+        "cluster_selection_epsilon": [
+          0.0,
+          0.5
+        ]
+      }
+    },
+    "metode_tuning": "Grid Search exhaustive (sklearn.model_selection.ParameterGrid) dengan CV kustom",
+    "validasi": {
+      "metode": "KFold pada tanggal unik",
+      "n_splits": 5,
+      "shuffle": true,
+      "random_state": 42,
+      "train": "fitur + deteksi libur + StandardScaler + model di-fit pada hari train",
+      "validasi": "fitur hari validasi, scaler train, ditugaskan ke centroid cluster train",
+      "skor_utama": "silhouette validasi rata-rata (noise HDBSCAN = cluster beranggota satu)",
+      "skor_pendukung": [
+        "std silhouette validasi",
+        "konsistensi ARI train-validasi",
+        "silhouette/DB/CH data penuh",
+        "tingkat salah mingguan (metode M5)"
+      ]
+    },
+    "aturan_pemilihan": [
+      "valid (>= 2 cluster tiap fold)",
+      "silhouette validasi tertinggi",
+      "seri (< 0,001): konsistensi lebih tinggi, std lebih kecil"
+    ],
+    "hyperparameter_terbaik": {
+      "K-Means": {
+        "fitur": "B1-libur0.7",
+        "init": "k-means++",
+        "n_clusters": 4
+      },
+      "Agglomerative": {
+        "fitur": "B1-libur0.7",
+        "linkage": "ward",
+        "n_clusters": 4
+      },
+      "GMM": {
+        "covariance_type": "full",
+        "fitur": "B1-libur0.7",
+        "n_components": 4,
+        "reg_covar": 0.001
+      },
+      "HDBSCAN": {
+        "cluster_selection_epsilon": 0.0,
+        "cluster_selection_method": "eom",
+        "fitur": "B1-libur0.7",
+        "min_cluster_size": 2,
+        "min_samples": 1
+      }
+    },
+    "model_final": {
+      "model": "KMeans",
+      "fitur": "B1",
+      "fitur_kolom": [
+        "log_rata_penumpang",
+        "log_rasio_weekend_weekday",
+        "cv_harian"
+      ],
+      "preprocessing": "nol KRL/KCI 16-17 Des 2024 -> NaN; log1p rata-rata; log rasio; StandardScaler",
+      "params": {
+        "n_clusters": 4,
+        "init": "k-means++",
+        "n_init": 10,
+        "random_state": 42
+      }
+    },
+    "versi": {
+      "python": "3.13.15",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1"
+    }
+  },
+  "M7": {
+    "project_id": "B02",
+    "judul": "Pola Penggunaan Transportasi Umum Berdasarkan Waktu dan Jenis Layanan",
+    "metode": "Clustering",
+    "milestone": 7,
+    "random_seed": 42,
+    "model_final": {
+      "model": "KMeans",
+      "fitur": "B1",
+      "fitur_kolom": [
+        "log_rata_penumpang",
+        "log_rasio_weekend_weekday",
+        "cv_harian"
+      ],
+      "preprocessing": "nol KRL/KCI 16-17 Des 2024 -> NaN; log1p rata-rata; log rasio; StandardScaler",
+      "params": {
+        "n_clusters": 4,
+        "init": "k-means++",
+        "n_init": 10,
+        "random_state": 42
+      }
+    },
+    "interpretasi": {
+      "profil": "centroid dibalik ke satuan asli (expm1, exp)",
+      "kepentingan_fitur": [
+        "R2 variansi fitur dijelaskan cluster",
+        "permutation importance eksak (8! permutasi, penugasan ke centroid final)",
+        "drop-column: fit ulang tanpa satu fitur, ARI"
+      ],
+      "pola_waktu": "indeks penumpang / rata-rata moda per hari dalam minggu dan per bulan"
+    },
+    "analisis_kesalahan": {
+      "unit": "moda x minggu Senin-Minggu lengkap",
+      "salah": "centroid terdekat != cluster moda",
+      "kondisi": {
+        "libur_nasional": "hari libur terdeteksi M6 (tau = 0,7)",
+        "libur_sekolah": "rata-rata Bus Sekolah < 25% median mingguan (M5)"
+      }
+    },
+    "robustness": {
+      "inisialisasi": "n_init 1 dan 10, seed 0-99",
+      "bootstrap": "200 resample tanggal, rng seed 42",
+      "temporal": "fit 2024-2025, uji 2026 (data penuh dan per bulan)"
+    },
+    "versi": {
+      "python": "3.13.15",
+      "os": "Windows-11-10.0.26300-SP0",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "seaborn": "0.13.2"
+    }
+  }
+}

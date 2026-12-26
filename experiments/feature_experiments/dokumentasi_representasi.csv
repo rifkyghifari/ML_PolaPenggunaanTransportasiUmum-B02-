@@ -1,0 +1,4 @@
+eksperimen,representasi,isi,dimensi,periode,langkah yang dipelajari dari data
+A / A',3 fitur ringkasan (B1 Milestone 3),"log_rata_penumpang, log_rasio_weekend_weekday, cv_harian",3,A: 2024-01-01 s/d 2026-08-31; A': periode bersama,StandardScaler
+B,Deret waktu indeks harian relatif,penumpang harian / rata-rata moda pada periode yang sama,243,periode bersama,rata-rata per moda
+C,Komponen pola waktu + skala,PC1-PC2 dari indeks harian relatif + log rata-rata penumpang,3,periode bersama,"rata-rata per moda, PCA, StandardScaler"

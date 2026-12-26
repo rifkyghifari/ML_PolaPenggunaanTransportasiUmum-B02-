@@ -1,0 +1,91 @@
+{
+  "project_id": "B02",
+  "milestone": 4,
+  "random_seed": 42,
+  "data": {
+    "file": "..\\data\\raw\\jumlah-penumpang-angkutan-umum-yang-terlayani-per-hari-komponen-data.xls",
+    "baris": 7061,
+    "moda": 8,
+    "periode_penuh": [
+      "2024-01-01",
+      "2026-08-31"
+    ],
+    "periode_bersama": [
+      "2026-01-01",
+      "2026-08-31"
+    ],
+    "hari_periode_bersama": 243
+  },
+  "preprocessing_harian": "nol KRL/KCI 16-17 Des 2024 -> NaN (sama dengan Milestone 1)",
+  "eksperimen": {
+    "A": {
+      "representasi": "fitur ringkasan B1",
+      "fitur": [
+        "log_rata_penumpang",
+        "log_rasio_weekend_weekday",
+        "cv_harian"
+      ],
+      "periode": "penuh"
+    },
+    "A'": {
+      "representasi": "fitur ringkasan B1",
+      "fitur": [
+        "log_rata_penumpang",
+        "log_rasio_weekend_weekday",
+        "cv_harian"
+      ],
+      "periode": "bersama"
+    },
+    "B": {
+      "representasi": "indeks harian relatif (penumpang / rata-rata moda)",
+      "periode": "bersama"
+    },
+    "C": {
+      "representasi": "PCA indeks harian relatif + log rata-rata penumpang",
+      "n_komponen": 2,
+      "aturan_n_komponen": "variansi kumulatif >= 90%",
+      "periode": "bersama"
+    }
+  },
+  "model": {
+    "K-Means": {
+      "n_clusters": 4,
+      "n_init": 10,
+      "random_state": 42
+    },
+    "HDBSCAN": {
+      "min_cluster_size": 2,
+      "min_samples": 2,
+      "cluster_selection_method": "eom",
+      "metric": "euclidean",
+      "copy": true
+    },
+    "pemeriksaan": "AgglomerativeClustering(n_clusters=4, linkage='average')"
+  },
+  "evaluasi": {
+    "metrik": [
+      "silhouette",
+      "davies_bouldin",
+      "k_terbaik (k = 2-6)",
+      "ARI_vs_A",
+      "selisih_pola_waktu",
+      "selisih_skala",
+      "jumlah noise HDBSCAN"
+    ],
+    "validasi_1": {
+      "metode": "KFold pada tanggal unik",
+      "n_splits": 5,
+      "shuffle": true,
+      "random_state": 42
+    },
+    "validasi_2": "leave-one-moda-out, k = jumlah cluster tersisa",
+    "representasi_dihitung_ulang_per_fold": true
+  },
+  "versi": {
+    "python": "3.13.15",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1"
+  }
+}

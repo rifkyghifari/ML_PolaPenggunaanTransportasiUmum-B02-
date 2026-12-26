@@ -1,0 +1,16 @@
+{
+  "model": "KMeans",
+  "fitur": "B1",
+  "fitur_kolom": [
+    "log_rata_penumpang",
+    "log_rasio_weekend_weekday",
+    "cv_harian"
+  ],
+  "preprocessing": "nol KRL/KCI 16-17 Des 2024 -> NaN; log1p rata-rata; log rasio; StandardScaler",
+  "params": {
+    "n_clusters": 4,
+    "init": "k-means++",
+    "n_init": 10,
+    "random_state": 42
+  }
+}

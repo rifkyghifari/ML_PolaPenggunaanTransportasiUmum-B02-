@@ -1,0 +1,4 @@
+fitur,R2_dijelaskan_cluster,permutasi_proporsi_pindah,ARI_tanpa_fitur,silhouette_tanpa_fitur,partisi_tanpa_fitur
+log_rata_penumpang,0.9275363338848842,0.375,0.1,0.3259588784790233,"Bus Sekolah | KCI Bandara, MRT, TransJakarta | Kapal | KRL, LRT, MIKROTRANS"
+log_rasio_weekend_weekday,0.9920041390088881,0.171875,0.5789473684210527,0.5640750392660063,"KCI Bandara, LRT | KRL, MIKROTRANS, TransJakarta | Bus Sekolah, Kapal | MRT"
+cv_harian,0.9856522428775308,0.1875,1.0,0.5207731288669311,"KCI Bandara, LRT | KRL, MIKROTRANS, MRT, TransJakarta | Bus Sekolah | Kapal"
